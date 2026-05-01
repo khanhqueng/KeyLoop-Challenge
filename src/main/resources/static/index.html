@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyloop Service Scheduler</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            <span>Keyloop Service Scheduler</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-tab="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-tab="book">Book Appointment</a>
+            <a href="#" class="nav-link" data-tab="appointments">Appointments</a>
+            <a href="#" class="nav-link" data-tab="customers">Customers</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard -->
+        <section id="tab-dashboard" class="tab-content active">
+            <h1>Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bays-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Service Bays</span>
+                        <span class="stat-value" id="stat-bays">-</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon techs-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Technicians</span>
+                        <span class="stat-value" id="stat-techs">-</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon services-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Service Types</span>
+                        <span class="stat-value" id="stat-services">-</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon customers-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Customers</span>
+                        <span class="stat-value" id="stat-customers">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2>Service Types</h2>
+                    <div id="service-types-list" class="list"></div>
+                </div>
+                <div class="card">
+                    <h2>Technicians & Skills</h2>
+                    <div id="technicians-list" class="list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Appointment -->
+        <section id="tab-book" class="tab-content">
+            <h1>Book Appointment</h1>
+            <div class="booking-layout">
+                <div class="card booking-form-card">
+                    <h2>Appointment Details</h2>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="book-customer">Customer</label>
+                            <select id="book-customer" required>
+                                <option value="">Select customer...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-vehicle">Vehicle</label>
+                            <select id="book-vehicle" required>
+                                <option value="">Select vehicle...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-dealership">Dealership</label>
+                            <select id="book-dealership" required>
+                                <option value="">Select dealership...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-service">Service Type</label>
+                            <select id="book-service" required>
+                                <option value="">Select service...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-date">Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="check-availability-btn">
+                            Check Availability
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card availability-card">
+                    <h2>Available Time Slots</h2>
+                    <div id="availability-grid" class="availability-grid">
+                        <p class="placeholder-text">Select service details and check availability to see open slots.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments -->
+        <section id="tab-appointments" class="tab-content">
+            <h1>Appointments</h1>
+            <div class="card">
+                <div class="toolbar">
+                    <h2>All Appointments</h2>
+                    <button class="btn btn-secondary" id="refresh-appointments-btn">Refresh</button>
+                </div>
+                <div id="appointments-list" class="table-wrapper">
+                    <p class="placeholder-text">Loading appointments...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers -->
+        <section id="tab-customers" class="tab-content">
+            <h1>Customers</h1>
+            <div class="customers-layout">
+                <div class="card">
+                    <div class="toolbar">
+                        <h2>Customer List</h2>
+                        <button class="btn btn-primary" id="add-customer-btn">+ Add Customer</button>
+                    </div>
+                    <div id="customers-list" class="list"></div>
+                </div>
+                <div class="card">
+                    <h2>Customer Details</h2>
+                    <div id="customer-detail" class="detail-panel">
+                        <p class="placeholder-text">Select a customer to view details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
